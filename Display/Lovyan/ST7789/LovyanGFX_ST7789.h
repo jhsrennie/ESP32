@@ -24,7 +24,7 @@ public:
     {
       auto cfg = _bus_instance.config();
 
-      cfg.spi_host = HSPI_HOST;
+      cfg.spi_host = SPI2_HOST;
       // The SPI mode is normally 0 but my board needs mode 3 to work
       cfg.spi_mode = 3;
       cfg.freq_write = 40000000;

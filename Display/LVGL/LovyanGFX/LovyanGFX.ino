@@ -1,8 +1,8 @@
 //----------------------------------------------------------------------
 // LVGLText
 // ========
-// This is a basic example of using TFT_eSPI or LovyanGFX as the display
-// driver for the LVGL library.
+// This is a basic example of using LovyanGFX as the display driver for
+// the LVGL library.
 //----------------------------------------------------------------------
 #include <lvgl.h>
 #include <LovyanGFX.hpp>
@@ -25,7 +25,7 @@ static lv_obj_t* txt;
 //----------------------------------------------------------------------
 // log_print
 // ---------
-// If logging is enabled, it will inform the user about what is happening in the library
+// Used when logging is enabled to print messages to the serial port
 //----------------------------------------------------------------------
 void log_print(lv_log_level_t level, const char * buf) {
   LV_UNUSED(level);
@@ -64,8 +64,10 @@ void ProcessInput(const char* Input) {
 // -----
 //----------------------------------------------------------------------
 void setup() {
-  String LVGL_Arduino = String("LVGL Library Version: ") + lv_version_major() + "." + lv_version_minor() + "." + lv_version_patch();
   Serial.begin(115200);
+  delay(2000);
+  Serial.println("Starting ...");
+  String LVGL_Arduino = String("LVGL Library Version: ") + lv_version_major() + "." + lv_version_minor() + "." + lv_version_patch();
   Serial.println(LVGL_Arduino);
 
   // Start LVGL

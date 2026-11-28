@@ -24,11 +24,11 @@ public:
     {
       auto cfg = _bus_instance.config();
 
-      cfg.spi_host = HSPI_HOST;
+      cfg.spi_host = SPI2_HOST;
       cfg.spi_mode = 0;
       cfg.freq_write = 27000000;
       cfg.freq_read  = 16000000;
-      cfg.spi_3wire  = false;
+      cfg.spi_3wire  = true;
       cfg.use_lock   = true;
       cfg.dma_channel = SPI_DMA_CH_AUTO;
       // GPIO pins on my board
@@ -51,14 +51,14 @@ public:
       cfg.pin_rst  =  4;
       cfg.pin_busy = -1; // -1 = disable
 
-      cfg.panel_width  =  80;
-      cfg.panel_height = 160;
-      cfg.offset_x         =     0;
-      cfg.offset_y         =     0;
-      cfg.offset_rotation  =     0;
-      cfg.dummy_read_pixel =     8;
-      cfg.dummy_read_bits  =     1;
-      cfg.readable         =  true;
+      cfg.panel_width      =  80;
+      cfg.panel_height     = 160;
+      cfg.offset_x         =   0;
+      cfg.offset_y         =   0;
+      cfg.offset_rotation  =   0;
+      cfg.dummy_read_pixel =   8;
+      cfg.dummy_read_bits  =   1;
+      cfg.readable         = false;
       cfg.invert           = false;  // Set to true if the panel's brightness is reversed
       cfg.rgb_order        = false;  // Set to true if the red and blue of the panel are swapped
       cfg.dlen_16bit       = false;  // Set to true for panels that transmit data in 16-bit units via 16-bit parallel or SPI

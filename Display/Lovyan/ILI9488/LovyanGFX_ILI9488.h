@@ -27,7 +27,7 @@ public:
     {
       auto cfg = _bus_instance.config();
 
-      cfg.spi_host = HSPI_HOST;
+      cfg.spi_host = SPI2_HOST;
       cfg.spi_mode = 0;
       cfg.freq_write = 55000000;
       cfg.freq_read  = 16000000;
@@ -105,7 +105,7 @@ public:
       cfg.bus_shared = true; // If you are using a bus that is common with the screen, set it to true
       cfg.offset_rotation = 0; // Adjust if display and touch direction do not match. Set a value between 0 and 7.
 
-      cfg.spi_host = VSPI_HOST;
+      cfg.spi_host = SPI3_HOST;
       cfg.freq = 1000000;
 
       // VSPI GPIO pins for the touch controller
